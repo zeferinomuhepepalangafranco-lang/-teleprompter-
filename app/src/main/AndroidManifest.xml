@@ -13,6 +13,7 @@
         android:required="false" />
 
     <application
+        android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:label="Foco - Camera e Teleprompter"
         android:theme="@android:style/Theme.Material.NoActionBar"
