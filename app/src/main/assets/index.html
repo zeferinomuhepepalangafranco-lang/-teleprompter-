@@ -10,6 +10,47 @@
 html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden;background:#050507}header{position:fixed;z-index:20;inset:0 0 auto;height:60px;max-width:none;padding:0 16px;background:linear-gradient(#090a0dbb,transparent);pointer-events:none}header>*{pointer-events:auto}main{display:block;width:100%;max-width:none;height:100dvh;margin:0;padding:0}.view-wrap{position:static;min-width:0}.view{position:fixed;z-index:0;inset:0;width:100vw;height:100dvh;max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}.view video{object-fit:cover}.empty{z-index:2}.overlay{z-index:1;inset:13% 6% 20%;max-width:none}.transport{position:fixed;z-index:30;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:10px;border:1px solid #ffffff25;border-radius:18px;background:#101116b8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.transport .button{min-width:0;padding:11px 5px;font-size:12px;white-space:nowrap}.panel{display:none;position:fixed;z-index:25;left:10px;right:10px;bottom:calc(100px + env(safe-area-inset-bottom));max-height:min(70dvh,620px);overflow:auto;padding:16px;background:#15161ef2;backdrop-filter:blur(20px);box-shadow:0 15px 60px #000a}.panel.open{display:block}.result{max-width:100%;text-shadow:0 1px 4px #000}.recording-chip{z-index:4;top:72px;left:14px}.countdown{z-index:5}footer{display:none}.permission-note{font-size:12px}
 @media(min-width:851px){.transport{left:50%;right:auto;transform:translateX(-50%);width:min(840px,calc(100vw - 32px));grid-template-columns:repeat(7,minmax(0,1fr))}.panel{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100vw - 32px));bottom:90px}.overlay{inset:13% 18% 20%}}
 @media(max-width:420px){header{height:54px;padding:0 12px}.brand{font-size:13px}.pill{font-size:11px;padding:6px 8px}.transport{grid-template-columns:repeat(4,minmax(0,1fr));left:7px;right:7px;gap:6px;padding:8px}.transport .button{font-size:11px;padding:11px 2px}.view video{object-fit:cover}.panel{left:7px;right:7px;bottom:calc(106px + env(safe-area-inset-bottom));max-height:67dvh}.teletext{font-size:28px}}
+
+/* ===== Foco UI 2.0: navegação e painéis ===== */
+:root{--gold:#e6bd70;--gold2:#b9873e;--bg:#080a0e;--panel:#141820;--panel2:#1b222d;--line:#303847;--blue:#d6b36c}
+body{background:radial-gradient(ellipse at 50% -18%,#263044 0,#10151e 38%,#080a0e 78%)}
+.brand .logo{background:linear-gradient(145deg,#f0d18f,#a87932);color:#17130b;box-shadow:0 5px 22px #d6b36c35}
+.pill.live:before{background:var(--green)}
+.button{border-radius:14px;border-color:#394253;background:linear-gradient(145deg,#252d3a,#1a202a)}
+.button.primary{background:linear-gradient(145deg,#f0ce8a,#b9853c);color:#17130b;box-shadow:0 7px 22px #c99a4b38}
+.button.good{background:linear-gradient(145deg,#32bd8a,#16825e)}
+.button.pause{background:linear-gradient(145deg,#555b70,#30384a)}
+.panel{border-color:#394253;background:linear-gradient(155deg,#1a202bfa,#10151df7)}
+.panel h2{color:#f0d39a}
+textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d6b36c22}
+input[type=range]{accent-color:var(--gold)}
+.transport{bottom:calc(78px + env(safe-area-inset-bottom));background:#0e131bd9;border-color:#d6b36c3b}
+.panel{bottom:calc(166px + env(safe-area-inset-bottom))}
+.bottom-nav{position:fixed;z-index:40;left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));height:62px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border:1px solid #ffffff20;border-radius:19px;background:#10151eeF;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 12px 36px #0009}
+.nav-item{border:0;background:transparent;color:#aeb5c2;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 10px system-ui;cursor:pointer}
+.nav-item .nav-icon{font-size:19px;line-height:1.1}
+.nav-item.active{background:#d6b36c1c;color:#f0d39a;box-shadow:inset 0 0 0 1px #d6b36c30}
+.workspace-modal{display:none;position:fixed;z-index:110;inset:0;background:#05070bdc;backdrop-filter:blur(10px);align-items:flex-end;justify-content:center;padding:10px}
+.workspace-modal.open{display:flex}
+.workspace-card{width:min(680px,100%);max-height:84dvh;overflow:auto;border:1px solid #ffffff25;border-radius:22px;background:linear-gradient(155deg,#1b222d,#10151d);padding:17px;box-shadow:0 20px 80px #000b}
+.workspace-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.workspace-head h2{margin:0;color:#f0d39a;font-size:17px}
+.workspace-close{border:1px solid #ffffff25;background:#252d3a;color:white;border-radius:11px;padding:8px 12px}
+.library-list{display:grid;gap:9px}
+.library-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #ffffff16;border-radius:14px;background:#ffffff08}
+.library-item strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.library-item small{color:#aeb5c2;font-size:11px}
+.library-item button{border:1px solid #d6b36c55;background:#d6b36c18;color:#f0d39a;border-radius:10px;padding:8px 10px;font-weight:700}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.diag-item{padding:13px;border:1px solid #ffffff16;border-radius:14px;background:#ffffff08}
+.diag-item b{display:block;font-size:13px}
+.diag-item span{display:block;color:#b5bdca;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.diag-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d6b36c;margin-right:6px}
+.diag-dot.ok{background:#4cdaa0}.diag-dot.warn{background:#ffbd62}.diag-dot.off{background:#87909f}
+.empty-library{padding:24px;text-align:center;color:#aeb5c2;border:1px dashed #ffffff25;border-radius:15px;font-size:13px}
+@media(min-width:851px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(460px,calc(100vw - 32px))}.transport{bottom:90px}.panel{bottom:165px}.workspace-modal{align-items:center}}
+@media(max-width:420px){.transport{bottom:calc(76px + env(safe-area-inset-bottom));left:6px;right:6px}.panel{bottom:calc(158px + env(safe-area-inset-bottom));left:6px;right:6px}.bottom-nav{left:6px;right:6px;height:60px}.diag-grid{grid-template-columns:1fr 1fr}}
+
 </style></head><body>
 <header><div class="brand"><div class="logo">◉</div><span>FOCO <span style="font-weight:450;color:#a6a9b6">/ câmera</span></span></div><span class="pill" id="status">Câmera desligada</span></header>
 <main><section class="view-wrap"><div class="view" id="view"><video id="preview" autoplay muted playsinline></video><div class="empty" id="empty"><div class="cam-icon">🎥</div><b>A tua próxima gravação começa aqui</b><br><span style="font-size:13px;color:#999eaa">Inicia a câmera para veres o teleprompter.</span></div><div class="overlay" id="overlay"><div class="teletext" id="teletext"></div></div><div class="recording-chip"><i></i><span id="timer" class="timer">00:00</span><span id="recState">A GRAVAR</span></div><div class="countdown" id="countdown"></div></div>
@@ -19,6 +60,26 @@ html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden;backgr
 <div class="section"><div class="label"><span>Guardar automaticamente</span></div><div class="hint">Ao parar, o vídeo é descarregado para o teu aparelho. Se o navegador não suportar MP4, guarda em WebM. Confirma que tens espaço livre, sobretudo para 4K.</div></div>
 <div class="section"><div class="hint">🔒 <b style="color:#e1e2e8">Privado e local.</b> O guião fica no navegador e o vídeo nunca sai do teu dispositivo.</div></div></aside></main>
 <div class="save-modal" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveTitle"><section class="save-card"><h2 id="saveTitle">Gravação pronta</h2><video class="save-video" id="savedPreview" controls playsinline></video><div class="save-meta" id="savedMeta"></div><div class="save-actions"><button class="button good" id="saveVideo">⬇ &nbsp;Exportar vídeo</button><button class="button" id="shareVideo">↗ &nbsp;Partilhar / guardar</button><button class="button" id="closeSave">Continuar</button></div><div class="save-help" id="saveHelp">O vídeo é guardado primeiro no armazenamento local do navegador (IndexedDB), sem internet. Exportar/Partilhar é uma segunda etapa para copiar o ficheiro para Transferências ou Galeria.</div></section></div>
+
+<nav class="bottom-nav" aria-label="Navegação principal">
+<button class="nav-item active" id="navCamera"><span class="nav-icon">◉</span><span>Câmara</span></button>
+<button class="nav-item" id="navScript"><span class="nav-icon">▤</span><span>Teleponto</span></button>
+<button class="nav-item" id="navLibrary"><span class="nav-icon">▣</span><span>Gravações</span></button>
+<button class="nav-item" id="navDiagnostics"><span class="nav-icon">⌁</span><span>Estado</span></button>
+</nav>
+<div class="workspace-modal" id="libraryModal" role="dialog" aria-modal="true">
+<section class="workspace-card">
+<div class="workspace-head"><h2>As minhas gravações</h2><button class="workspace-close" id="closeLibrary">Fechar</button></div>
+<div class="library-list" id="libraryList"><div class="empty-library">A carregar gravações guardadas neste aparelho…</div></div>
+<p class="hint">Os vídeos ficam guardados localmente no Foco. Não precisam de internet.</p>
+</section></div>
+<div class="workspace-modal" id="diagnosticsModal" role="dialog" aria-modal="true">
+<section class="workspace-card">
+<div class="workspace-head"><h2>Estado do dispositivo</h2><button class="workspace-close" id="closeDiagnostics">Fechar</button></div>
+<div class="diag-grid" id="diagnosticsGrid"></div>
+<p class="hint">Os indicadores são verificados no próprio aparelho. A resolução disponível depende da câmara e do WebView.</p>
+</section></div>
+
 <footer>Para usar a câmera, o navegador exige uma origem segura (HTTPS ou localhost). Uma cópia aberta como ficheiro pode não conseguir pedir permissão — vê a mensagem acima se isso acontecer.</footer>
 <script>
 (()=>{const $=id=>document.getElementById(id);const video=$('preview'),status=$('status'),view=$('view');let stream=null,recorder=null,chunks=[],timerInterval=null,startTime=0,elapsedBeforePause=0,finalDuration=0,paused=false,scrolling=false,raf=null,lastFrame=0,scrollPos=0,facing='user',zoomCap=null,lastVideoBlob=null,lastVideoUrl=null,lastVideoName='video.webm',videoDB=null,recordCanvas=null,recordCtx=null,canvasFrame=0,recordStream=null;
@@ -108,5 +169,57 @@ if(opened){$('saveHelp').textContent='O vídeo foi aberto noutra página. Usa o 
 }catch(e){console.warn('Abertura do vídeo bloqueada:',e)}
 $('saveHelp').textContent='O vídeo continua guardado offline dentro do Foco, mas este navegador bloqueou a exportação para a memória do Android. Abre o Foco no Chrome e usa Partilhar / guardar.';
 return false
-};$('saveVideo').onclick=sendVideoToAndroid;$('shareVideo').onclick=sendVideoToAndroid;window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop())});$('teletext').style.fontSize=$('fontSize').value+'px';scriptChanged();restoreLastOfflineCopy();})();
+};$('saveVideo').onclick=sendVideoToAndroid;$('shareVideo').onclick=sendVideoToAndroid;
+// ===== Navegação e ferramentas da interface Foco 2.0 =====
+function setNavActive(id){['navCamera','navScript','navLibrary','navDiagnostics'].forEach(x=>$(x).classList.toggle('active',x===id))}
+function closeWorkspaceModals(){$('libraryModal').classList.remove('open');$('diagnosticsModal').classList.remove('open')}
+$('navCamera').onclick=()=>{closeWorkspaceModals();document.querySelector('.panel').classList.remove('open');$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').innerHTML='⚙  Ajustes';setNavActive('navCamera')};
+$('navScript').onclick=()=>{closeWorkspaceModals();document.querySelector('.panel').classList.add('open');$('settingsToggle').setAttribute('aria-expanded','true');$('settingsToggle').innerHTML='✕  Fechar';setNavActive('navScript');setTimeout(()=>$('script').focus(),120)};
+async function loadLibrary(){
+ const list=$('libraryList');list.innerHTML='<div class="empty-library">A procurar vídeos guardados…</div>';
+ try{
+  const db=videoDB||await openVideoDB();
+  const items=await new Promise((resolve,reject)=>{const req=db.transaction('videos','readonly').objectStore('videos').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});
+  items.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  if(!items.length){list.innerHTML='<div class="empty-library">Ainda não existem gravações guardadas. Grava um vídeo para ele aparecer aqui.</div>';return}
+  list.innerHTML='';
+  items.forEach((item,index)=>{
+   const row=document.createElement('div');row.className='library-item';
+   const info=document.createElement('div');const name=document.createElement('strong');name.textContent=item.name||('Gravação '+(index+1));
+   const meta=document.createElement('small');meta.textContent=((item.size||item.blob?.size||0)/1024/1024).toFixed(1)+' MB · '+(item.savedAt?new Date(item.savedAt).toLocaleString():'Guardado offline');
+   info.append(name,meta);
+   const play=document.createElement('button');play.textContent='Abrir';play.onclick=()=>{
+    if(lastVideoUrl)URL.revokeObjectURL(lastVideoUrl);
+    lastVideoBlob=item.blob;lastVideoName=item.name||'foco-video.webm';lastVideoUrl=URL.createObjectURL(lastVideoBlob);
+    $('savedPreview').src=lastVideoUrl;$('savedPreview').load();$('savedMeta').textContent=meta.textContent;
+    $('saveHelp').textContent='Vídeo recuperado da biblioteca offline do Foco. Podes reproduzir, exportar ou partilhar.';
+    closeWorkspaceModals();$('saveModal').classList.add('open');setNavActive('navLibrary');
+   };
+   row.append(info,play);list.appendChild(row);
+  });
+ }catch(e){list.innerHTML='<div class="empty-library">Não foi possível abrir as gravações: '+String(e.message||e)+'</div>'}
+}
+$('navLibrary').onclick=()=>{closeWorkspaceModals();$('libraryModal').classList.add('open');setNavActive('navLibrary');loadLibrary()};
+$('closeLibrary').onclick=()=>{$('libraryModal').classList.remove('open');setNavActive('navCamera')};
+$('libraryModal').addEventListener('click',e=>{if(e.target===$('libraryModal')){$('libraryModal').classList.remove('open');setNavActive('navCamera')}});
+async function refreshDiagnostics(){
+ const grid=$('diagnosticsGrid');grid.innerHTML='';
+ const add=(title,detail,state)=>{const item=document.createElement('div');item.className='diag-item';const b=document.createElement('b');const dot=document.createElement('i');dot.className='diag-dot '+state;b.append(dot,document.createTextNode(title));const span=document.createElement('span');span.textContent=detail;item.append(b,span);grid.appendChild(item)};
+ const v=stream?.getVideoTracks?.().find(t=>t.readyState==='live');
+ const a=stream?.getAudioTracks?.().find(t=>t.readyState==='live'&&t.enabled);
+ add('Câmara',v?'Ativa · '+((v.getSettings().width||'?')+' × '+(v.getSettings().height||'?')):'Não iniciada',v?'ok':'off');
+ add('Microfone',a?'Ativo e disponível':($('audio').checked?'Não está ativo':'Desativado nas definições'),a?'ok':($('audio').checked?'warn':'off'));
+ add('Gravador',window.MediaRecorder?'MediaRecorder disponível':'Não suportado neste WebView',window.MediaRecorder?'ok':'warn');
+ let dbOk=false;try{await openVideoDB();dbOk=true}catch(e){}
+ add('Biblioteca offline',dbOk?'IndexedDB disponível':'Armazenamento local indisponível',dbOk?'ok':'warn');
+ let storage='Informação não disponível';try{const est=await navigator.storage?.estimate?.();if(est?.quota)storage='Uso: '+((est.usage||0)/1024/1024).toFixed(1)+' MB · limite estimado: '+(est.quota/1024/1024).toFixed(0)+' MB'}catch(e){}
+ add('Armazenamento',storage,'ok');
+ const caps=v?.getCapabilities?.();const maxH=caps?.height?.max;
+ add('Qualidade máxima',maxH?'Altura máxima reportada: '+maxH+' px':'Depende da câmara; ainda não verificada',maxH&&maxH>=2160?'ok':'warn');
+}
+$('navDiagnostics').onclick=()=>{closeWorkspaceModals();$('diagnosticsModal').classList.add('open');setNavActive('navDiagnostics');refreshDiagnostics()};
+$('closeDiagnostics').onclick=()=>{$('diagnosticsModal').classList.remove('open');setNavActive('navCamera')};
+$('diagnosticsModal').addEventListener('click',e=>{if(e.target===$('diagnosticsModal')){$('diagnosticsModal').classList.remove('open');setNavActive('navCamera')}});
+
+window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop())});$('teletext').style.fontSize=$('fontSize').value+'px';scriptChanged();restoreLastOfflineCopy();})();
 </script></body></html>
