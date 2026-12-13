@@ -23,10 +23,12 @@ import java.util.Base64;
 
 public class MainActivity extends Activity {
     private static final int REQUEST_MEDIA_PERMISSIONS = 410;
+    private static final int REQUEST_STARTUP_PERMISSIONS = 411;
     private WebView webView;
     private PermissionRequest pendingWebPermission;
     private Uri pendingVideoUri;
     private OutputStream pendingOutput;
+    private boolean appLoaded = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +61,31 @@ public class MainActivity extends Activity {
             }
         });
 
+        requestStartupPermissions();
+    }
+
+    private boolean hasCameraPermission() {
+        return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private boolean hasAudioPermission() {
+        return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void requestStartupPermissions() {
+        java.util.ArrayList<String> missing = new java.util.ArrayList<>();
+        if (!hasCameraPermission()) missing.add(Manifest.permission.CAMERA);
+        if (!hasAudioPermission()) missing.add(Manifest.permission.RECORD_AUDIO);
+        if (missing.isEmpty()) {
+            loadFoco();
+        } else {
+            requestPermissions(missing.toArray(new String[0]), REQUEST_STARTUP_PERMISSIONS);
+        }
+    }
+
+    private void loadFoco() {
+        if (appLoaded || webView == null) return;
+        appLoaded = true;
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
     }
 
@@ -77,12 +104,17 @@ public class MainActivity extends Activity {
     }
 
     private void handleWebPermission(PermissionRequest request) {
+        if (request == null) return;
         boolean cameraNeeded = needsCamera(request);
         boolean audioNeeded = needsAudio(request);
-        boolean cameraGranted = !cameraNeeded || checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
-        boolean audioGranted = !audioNeeded || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+        boolean cameraGranted = !cameraNeeded || hasCameraPermission();
+        boolean audioGranted = !audioNeeded || hasAudioPermission();
         if (cameraGranted && audioGranted) {
             request.grant(request.getResources());
+            return;
+        }
+        if (pendingWebPermission != null) {
+            request.deny();
             return;
         }
         pendingWebPermission = request;
@@ -95,12 +127,20 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_STARTUP_PERMISSIONS) {
+            loadFoco();
+            if (!hasCameraPermission() || !hasAudioPermission()) {
+                Toast.makeText(this, "Permite Câmara e Microfone nas definições do Foco para gravar com som.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
         if (requestCode == REQUEST_MEDIA_PERMISSIONS && pendingWebPermission != null) {
-            boolean cameraGranted = !needsCamera(pendingWebPermission) || checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
-            boolean audioGranted = !needsAudio(pendingWebPermission) || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
-            if (cameraGranted && audioGranted) pendingWebPermission.grant(pendingWebPermission.getResources());
-            else pendingWebPermission.deny();
+            PermissionRequest request = pendingWebPermission;
             pendingWebPermission = null;
+            boolean cameraGranted = !needsCamera(request) || hasCameraPermission();
+            boolean audioGranted = !needsAudio(request) || hasAudioPermission();
+            if (cameraGranted && audioGranted) request.grant(request.getResources());
+            else request.deny();
         }
     }
 
